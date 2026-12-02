@@ -8,7 +8,7 @@ function ordered(){return [...data.sessions].sort((a,b)=>a.date.localeCompare(b.
 function dateLabel(s){return s.split('-').reverse().join('/')}
 function addSession(){
  const name=document.getElementById('sessionName').value.trim(),date=dateEl.value,c=document.getElementById('sessionCorrect').value,w=document.getElementById('sessionWrong').value;
- if(!name||!date||c===''||w===''||!/^\\d+$/.test(c)||!/^\\d+$/.test(w)){alert('Preencha nome, data, acertos e erros com números inteiros.');return}
+ if(!name||!date||c===''||w===''||!/^\d+$/.test(c)||!/^\d+$/.test(w)){alert('Preencha nome, data, acertos e erros com números inteiros.');return}
  const correct=Number(c),wrong=Number(w),total=correct+wrong;
  if(!Number.isSafeInteger(correct)||!Number.isSafeInteger(wrong)||total<1||data.correct+correct>Number.MAX_SAFE_INTEGER||data.wrong+wrong>Number.MAX_SAFE_INTEGER){alert('Confira as quantidades informadas.');return}
  const id=String(Date.now());data.history.push({correct:data.correct,wrong:data.wrong,description:'Simulado: '+name,sessionId:id});
