@@ -1,4 +1,4 @@
-const CACHE = "aprova-v11";
+const CACHE = "aprova-v12";
 
 const FILES = [
   "./",
