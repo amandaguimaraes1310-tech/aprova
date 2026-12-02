@@ -1,9 +1,11 @@
-const CACHE = "aprova-v12";
+const CACHE = "aprova-v13";
 
 const FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./icons/aprova-claro.svg",
+  "./icons/aprova-escuro.svg",
   "./historico.css",
   "./historico.js",
   "./tema.js"
