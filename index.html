@@ -478,7 +478,8 @@ function resetData() {
   data = {
     correct: 0,
     wrong: 0,
-    history: []
+    history: [],
+    sessions: []
   };
 
   saveData();
@@ -524,7 +525,7 @@ loadData();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=11');
+    navigator.serviceWorker.register('./sw.js?v=12');
   });
 }
 </script>
