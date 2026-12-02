@@ -1,11 +1,12 @@
-const CACHE = "aprova-v2";
+const CACHE = "aprova-v3";
 
 const FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./historico.css",
-  "./historico.js"
+  "./historico.js",
+  "./tema.js"
 ];
 
 self.addEventListener("install", event => {
