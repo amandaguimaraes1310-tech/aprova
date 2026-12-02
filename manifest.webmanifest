@@ -7,5 +7,13 @@
   "display": "standalone",
   "background_color": "#111318",
   "theme_color": "#111318",
-  "lang": "pt-BR"
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icons/aprova-claro.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
