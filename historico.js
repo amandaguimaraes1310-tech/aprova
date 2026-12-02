@@ -4,7 +4,7 @@ const dateEl=document.getElementById('sessionDate');
 const now=new Date();
 const today=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
 dateEl.value=today;
-function ordered(){return [...data.sessions].sort((a,b)=>a.date.localeCompare(b.date)||a.createdAt-b.createdAt)}
+function ordered(){return [...(data.sessions || [])].sort((a,b)=>a.date.localeCompare(b.date)||a.createdAt-b.createdAt)}
 function dateLabel(s){return s.split('-').reverse().join('/')}
 function addSession(){
  const name=document.getElementById('sessionName').value.trim(),date=dateEl.value,c=document.getElementById('sessionCorrect').value,w=document.getElementById('sessionWrong').value;
