@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aprova">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Aprova</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 28px 19px 45px;
+  color: #f5f8f7;
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 5%, #174d3a 0%, transparent 38%),
+    radial-gradient(ellipse at 95% 40%, #173b4a 0%, transparent 38%),
+    radial-gradient(ellipse at 45% 100%, #17233d 0%, transparent 42%),
+    #080d12;
+}
+
+main { max-width: 460px; margin: auto; }
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0 32px;
+}
+
+h1 {
+  font-size: 36px;
+  letter-spacing: -1.8px;
+  margin: 0;
+}
+
+.subtitle {
+  color: #91a49d;
+  font-size: 10px;
+  letter-spacing: 1.7px;
+  margin-top: 7px;
+}
+
+.logo {
+  width: 51px;
+  height: 51px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  color: #75f0a4;
+  font-size: 27px;
+  background: linear-gradient(145deg,rgba(74,222,128,.25),rgba(74,222,128,.04));
+  border: 1px solid rgba(134,239,172,.3);
+  box-shadow: 0 0 30px rgba(74,222,128,.1);
+}
+
+.glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.105),
+    rgba(255,255,255,.035)
+  );
+  border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-radius: 22px;
+  box-shadow:
+    0 12px 35px rgba(0,0,0,.2),
+    inset 0 1px 0 rgba(255,255,255,.07);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.stat { padding: 20px 17px; }
+
+.label {
+  font-size: 12px;
+  color: #aab9b4;
+}
+
+.number {
+  font-size: 34px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  margin-top: 11px;
+  overflow-wrap: anywhere;
+}
+
+.green { color: #69e99a; }
+.red { color: #ff8294; }
+
+h2 {
+  font-size: 16px;
+  margin: 28px 0 14px;
+  letter-spacing: -.2px;
+}
+
+.progress-card { padding: 21px; }
+
+.progress {
+  height: 10px;
+  background: rgba(255,255,255,.1);
+  border-radius: 30px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0;
+  border-radius: 30px;
+  background: linear-gradient(90deg,#16a34a,#86efac);
+  transition: width .3s;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+button {
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 15px;
+  padding: 18px 10px;
+  color: white;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform .15s, filter .15s;
+}
+
+button:active {
+  transform: scale(.97);
+  filter: brightness(1.2);
+}
+
+.correct {
+  background: linear-gradient(135deg,rgba(22,163,74,.38),rgba(22,163,74,.13));
+  border-color: rgba(74,222,128,.3);
+}
+
+.wrong {
+  background: linear-gradient(135deg,rgba(225,29,72,.32),rgba(225,29,72,.12));
+  border-color: rgba(251,113,133,.3);
+}
+
+.form-card { padding: 20px; }
+
+.field { margin-bottom: 17px; }
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin-top: 9px;
+  border-radius: 13px;
+  border: 1px solid rgba(255,255,255,.15);
+  background: rgba(0,0,0,.23);
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus { border-color: #69e99a; }
+
+.secondary {
+  width: 100%;
+  background: rgba(255,255,255,.09);
+  border-color: rgba(255,255,255,.16);
+}
+
+.undo {
+  background: linear-gradient(135deg,rgba(56,189,248,.18),rgba(99,102,241,.12));
+  border-color: rgba(125,211,252,.3);
+}
+
+button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.last-action {
+  padding: 17px;
+  margin-top: 14px;
+}
+
+.last-action p {
+  color: #aab9b4;
+  font-size: 12px;
+  margin: 7px 0 0;
+}
+
+.note {
+  text-align: center;
+  color: #72827e;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 28px;
+}
+
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+  <div>
+    <h1>Aprova.</h1>
+    <div class="subtitle">SEU DESEMPENHO, SOB CONTROLE.</div>
+  </div>
+  <div class="logo">✓</div>
+</header>
+
+<section class="stats">
+  <div class="glass stat">
+    <div class="label">Questões realizadas</div>
+    <div class="number" id="total">0</div>
+  </div>
+
+  <div class="glass stat">
+    <div class="label">Aproveitamento</div>
+    <div class="number green" id="percentage">0%</div>
+  </div>
+
+  <div class="glass stat">
+    <div class="label">Acertos</div>
+    <div class="number green" id="correctCount">0</div>
+  </div>
+
+  <div class="glass stat">
+    <div class="label">Erros</div>
+    <div class="number red" id="wrongCount">0</div>
+  </div>
+</section>
+
+<h2>Seu aproveitamento</h2>
+
+<div class="glass progress-card">
+  <div class="label" id="progressLabel">0% de acertos</div>
+  <div class="progress">
+    <div id="progressBar"></div>
+  </div>
+</div>
+
+<h2>Registro individual</h2>
+
+<div class="buttons">
+  <button class="correct" onclick="addOne('correct')">
+    ✓ ACERTO
+  </button>
+  <button class="wrong" onclick="addOne('wrong')">
+    ✕ ERRO
+  </button>
+</div>
+
+<h2>Lançamento em lote</h2>
+
+<div class="glass form-card">
+  <div class="field">
+    <div class="label">Quantidade de acertos</div>
+    <input id="batchCorrect" type="number"
+      min="0" step="1" placeholder="Ex.: 40">
+  </div>
+
+  <div class="field">
+    <div class="label">Quantidade de erros</div>
+    <input id="batchWrong" type="number"
+      min="0" step="1" placeholder="Ex.: 10">
+  </div>
+
+  <button class="secondary" onclick="addBatch()">
+    ADICIONAR LANÇAMENTO
+  </button>
+</div>
+
+<h2>Correção de lançamentos</h2>
+
+<div class="glass form-card">
+  <button class="undo" id="undoButton"
+    onclick="undoLast()" disabled>
+    ↶ DESFAZER ÚLTIMO LANÇAMENTO
+  </button>
+
+  <div class="last-action">
+    <div class="label">Última operação</div>
+    <p id="lastAction">Nenhum lançamento recente.</p>
+  </div>
+</div>
+
+<h2>Gerenciar registros</h2>
+
+<button class="secondary" onclick="resetData()">
+  ZERAR TODOS OS REGISTROS
+</button>
+
+<div class="note">
+  Seus dados ficam salvos neste aparelho.<br>
+  Aprova © 2026
+</div>
+
+</main>
+
+<script>
+const STORAGE_KEY = 'aprovaState';
+const OLD_KEY = 'aprovaData';
+
+let data = {
+  correct: 0,
+  wrong: 0,
+  history: []
+};
+
+function validCount(n) {
+  return Number.isSafeInteger(n) && n >= 0;
+}
+
+function loadData() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+    if (
+      saved &&
+      validCount(saved.correct) &&
+      validCount(saved.wrong) &&
+      Array.isArray(saved.history)
+    ) {
+      data = saved;
+      render();
+      return;
+    }
+
+    // Preserva os números da versão anterior.
+    const old = JSON.parse(localStorage.getItem(OLD_KEY));
+
+    if (
+      old &&
+      validCount(old.correct) &&
+      validCount(old.wrong)
+    ) {
+      data.correct = old.correct;
+      data.wrong = old.wrong;
+    }
+  } catch (e) {
+    console.error('Erro ao carregar dados:', e);
+  }
+
+  saveData();
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    render();
+  } catch (e) {
+    alert('Não foi possível salvar. Verifique o espaço disponível.');
+  }
+}
+
+function registerAction(correct, wrong, description) {
+  const history = [
+    ...data.history,
+    {
+      correct: data.correct,
+      wrong: data.wrong,
+      description: description
+    }
+  ];
+
+  data.correct += correct;
+  data.wrong += wrong;
+  data.history = history;
+
+  saveData();
+}
+
+function addOne(type) {
+  if (data[type] >= Number.MAX_SAFE_INTEGER) {
+    alert('Limite de registros atingido.');
+    return;
+  }
+
+  if (type === 'correct') {
+    registerAction(1, 0, '1 acerto registrado');
+  } else {
+    registerAction(0, 1, '1 erro registrado');
+  }
+}
+
+function addBatch() {
+  const c = document.getElementById('batchCorrect').value;
+  const w = document.getElementById('batchWrong').value;
+
+  if (c === '' || w === '' ||
+      !/^\d+$/.test(c) || !/^\d+$/.test(w)) {
+    alert('Preencha os dois campos com números inteiros.');
+    return;
+  }
+
+  const correct = Number(c);
+  const wrong = Number(w);
+
+  if (
+    !validCount(correct) ||
+    !validCount(wrong) ||
+    correct + wrong <= 0 ||
+    data.correct + correct > Number.MAX_SAFE_INTEGER ||
+    data.wrong + wrong > Number.MAX_SAFE_INTEGER
+  ) {
+    alert('Confira as quantidades informadas.');
+    return;
+  }
+
+  registerAction(
+    correct,
+    wrong,
+    correct + ' acertos e ' + wrong + ' erros adicionados'
+  );
+
+  document.getElementById('batchCorrect').value = '';
+  document.getElementById('batchWrong').value = '';
+
+  alert('Lançamento registrado!');
+}
+
+function undoLast() {
+  if (data.history.length === 0) return;
+
+  const previous = data.history[data.history.length - 1];
+
+  if (!confirm('Deseja desfazer: ' + previous.description + '?')) {
+    return;
+  }
+
+  data.correct = previous.correct;
+  data.wrong = previous.wrong;
+  data.history.pop();
+
+  saveData();
+}
+
+function resetData() {
+  if (!confirm(
+    'Tem certeza? Todos os registros e o histórico serão apagados.'
+  )) return;
+
+  data = {
+    correct: 0,
+    wrong: 0,
+    history: []
+  };
+
+  saveData();
+}
+
+function render() {
+  const total = data.correct + data.wrong;
+
+  const percentage = total === 0
+    ? 0
+    : data.correct / total * 100;
+
+  document.getElementById('total').textContent =
+    total.toLocaleString('pt-BR');
+
+  document.getElementById('correctCount').textContent =
+    data.correct.toLocaleString('pt-BR');
+
+  document.getElementById('wrongCount').textContent =
+    data.wrong.toLocaleString('pt-BR');
+
+  document.getElementById('percentage').textContent =
+    percentage.toFixed(1).replace('.', ',') + '%';
+
+  document.getElementById('progressLabel').textContent =
+    percentage.toFixed(1).replace('.', ',') + '% de acertos';
+
+  document.getElementById('progressBar').style.width =
+    percentage + '%';
+
+  const last = data.history[data.history.length - 1];
+
+  document.getElementById('undoButton').disabled =
+    data.history.length === 0;
+
+  document.getElementById('lastAction').textContent =
+    last ? last.description : 'Nenhum lançamento recente.';
+}
+
+loadData();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js');
+  });
+}
+</script>
+
+</body>
+</html>

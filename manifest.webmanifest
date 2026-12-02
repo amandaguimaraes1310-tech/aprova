@@ -1,0 +1,11 @@
+{
+  "name": "Aprova - Meu Desempenho",
+  "short_name": "Aprova",
+  "description": "Controle pessoal de questões, acertos e erros.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111318",
+  "theme_color": "#111318",
+  "lang": "pt-BR"
+}
