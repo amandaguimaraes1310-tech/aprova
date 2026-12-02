@@ -180,3 +180,68 @@ body[data-theme='light'] .undo {
 }
 body[data-theme='light'] button { color: #925a70; }
 body[data-theme='light'] .theme-toggle { color: #925a70; }
+
+
+/* v9 — hierarquia tipográfica mais limpa e confortável */
+body {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+h1 {
+  font-size: 35px;
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -1.7px;
+}
+h2 {
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 750;
+  letter-spacing: -0.25px;
+  margin-top: 27px;
+  margin-bottom: 13px;
+}
+.subtitle {
+  font-size: 9px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 1.45px;
+}
+.label {
+  font-size: 11px;
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: .05px;
+}
+.number {
+  font-size: 33px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  font-variant-numeric: tabular-nums;
+}
+button {
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 750;
+  letter-spacing: .25px;
+}
+input {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+}
+.session-name, .session-result, .session-date, .chart-note, .empty-history, #comparison {
+  font-family: inherit;
+  line-height: 1.55;
+}
+.session-name { font-size: 13px; font-weight: 750; }
+.session-result { font-size: 11px; }
+.session-date, .chart-note, .empty-history { font-size: 11px; }
+.session-percent, .compare-value { font-weight: 800; font-variant-numeric: tabular-nums; }
+.theme-toggle { font-size: 10px; font-weight: 700; letter-spacing: .1px; }
+@media (max-width: 380px) {
+  h1 { font-size: 32px; }
+  .number { font-size: 30px; }
+}
