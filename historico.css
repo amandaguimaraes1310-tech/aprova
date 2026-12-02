@@ -22,3 +22,27 @@ body[data-theme='light'] .session-date,body[data-theme='light'] .session-result,
 body[data-theme='light'] .session-percent{color:#ae7582}
 .theme-toggle{margin-top:12px;padding:9px 12px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:inherit;cursor:pointer}
 body[data-theme='light'] .theme-toggle{background:rgba(255,255,255,.7);border-color:#e4c9c8;color:#8d6871}
+
+
+/* Paleta atualizada: rosa mais presente + bege */
+body[data-theme='light']{color:#59474b;background:radial-gradient(ellipse at 12% 4%,#f5e4d2 0%,transparent 43%),radial-gradient(ellipse at 94% 35%,#f3d4dc 0%,transparent 42%),linear-gradient(145deg,#fbf5eb,#f5ebdd 58%,#f8e9e9)}
+body[data-theme='light'] .subtitle{color:#a07878}
+body[data-theme='light'] .logo{color:#b96f86;background:linear-gradient(145deg,rgba(232,160,178,.32),rgba(255,255,255,.58));border-color:#e8c1c8;box-shadow:0 0 25px rgba(185,111,134,.16)}
+body[data-theme='light'] .glass{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(245,235,221,.82));border-color:rgba(216,194,165,.62);box-shadow:0 12px 32px rgba(137,104,93,.09),inset 0 1px 0 rgba(255,255,255,.95)}
+body[data-theme='light'] .label{color:#92776f}
+body[data-theme='light'] .green{color:#b96f86}
+body[data-theme='light'] .red{color:#b96f86}
+body[data-theme='light'] input{background:rgba(255,255,255,.82);color:#59474b;border-color:#dfcbb5}
+body[data-theme='light'] input:focus{border-color:#e8a0b2}
+body[data-theme='light'] button{color:#805565;border-color:#e6c3c8}
+body[data-theme='light'] .correct{background:linear-gradient(135deg,#f5e5d4,#f8e9e5);border-color:#e6c8bd}
+body[data-theme='light'] .wrong{background:linear-gradient(135deg,#f3dce2,#faecee);border-color:#e8c1cb}
+body[data-theme='light'] .secondary{background:linear-gradient(135deg,#f5ebdd,#f3dce2);border-color:#e5c9c4}
+body[data-theme='light'] .undo{background:linear-gradient(135deg,#f5ebdd,#f3dce2);border-color:#dfc9c4}
+body[data-theme='light'] .progress{background:rgba(185,111,134,.16)}
+body[data-theme='light'] #progressBar{background:linear-gradient(90deg,#b96f86,#e8a0b2)}
+body[data-theme='light'] .last-action p,body[data-theme='light'] .note{color:#987f73}
+body[data-theme='light'] .session-item{background:rgba(255,255,255,.68);border-color:#e5d2c0}
+body[data-theme='light'] .session-date,body[data-theme='light'] .session-result,body[data-theme='light'] .chart-note,body[data-theme='light'] .empty-history{color:#987f7e}
+body[data-theme='light'] .session-percent{color:#b96f86}
+body[data-theme='light'] .theme-toggle{background:rgba(255,255,255,.78);border-color:#e8c1c8;color:#a45f78}
