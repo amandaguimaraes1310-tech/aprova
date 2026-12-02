@@ -8,6 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Aprova">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/aprova-claro.svg">
+<link rel="apple-touch-icon" href="icons/aprova-claro.svg">
 <title>Aprova</title>
 
 <style>
@@ -525,7 +527,7 @@ loadData();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=12');
+    navigator.serviceWorker.register('./sw.js?v=13');
   });
 }
 </script>
