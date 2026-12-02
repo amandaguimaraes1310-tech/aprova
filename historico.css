@@ -81,3 +81,12 @@ body[data-theme='light'] .session-item{background:rgba(255,255,255,.62);border-c
 body[data-theme='light'] .session-date,body[data-theme='light'] .session-result,body[data-theme='light'] .chart-note,body[data-theme='light'] .empty-history{color:#987e7d}
 body[data-theme='light'] .session-percent{color:#c56f91}
 body[data-theme='light'] .theme-toggle{background:rgba(255,255,255,.76);border-color:#efc1d0;color:#b56886}
+
+
+/* Ajuste final do tema claro: aveia + rosa chiclete + vidro */
+body[data-theme='light']{color:#57494a;background:radial-gradient(ellipse at 12% 4%,#f3e8d7 0%,transparent 43%),radial-gradient(ellipse at 94% 35%,#f7dce5 0%,transparent 42%),linear-gradient(145deg,#f8f1e5,#eee3d1 58%,#f9e9ed)}
+body[data-theme='light'] .glass{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.54));border-color:rgba(255,255,255,.82);box-shadow:0 12px 32px rgba(125,104,83,.1),inset 0 1px 0 rgba(255,255,255,.98);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body[data-theme='light'] input{border-color:#dfd0bc}
+body[data-theme='light'] .correct,body[data-theme='light'] .wrong,body[data-theme='light'] .secondary,body[data-theme='light'] .undo{background:linear-gradient(135deg,rgba(249,220,229,.8),rgba(255,255,255,.76));border-color:#edcbd5}
+body[data-theme='light'] #progressBar{background:linear-gradient(90deg,#e99ab4,#f4b6c8)}
+body[data-theme='light'] .session-item{background:rgba(255,255,255,.68);border-color:#e5d9c8}
