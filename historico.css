@@ -1,1 +1,24 @@
 .history-section{margin-top:28px}.history-card{padding:20px;margin-bottom:14px}.history-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.history-grid .field{margin:0 0 14px}.history-grid .wide{grid-column:1/-1}.history-card input{margin-top:8px}.history-card button{margin-top:4px}.chart-wrap{height:220px;position:relative}#evolutionChart{width:100%;height:220px;display:block}.chart-note{color:#91a49d;font-size:11px;margin-top:8px}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare-value{font-size:24px;font-weight:750;margin-top:8px}.session-list{display:grid;gap:10px}.session-item{padding:14px;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:rgba(0,0,0,.12)}.session-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.session-name{font-weight:700;overflow-wrap:anywhere}.session-date{font-size:11px;color:#91a49d;margin-top:5px}.session-result{font-size:12px;color:#b8c7c1;margin-top:8px}.session-percent{color:#69e99a;font-size:20px;font-weight:750;white-space:nowrap}.empty-history{color:#91a49d;font-size:12px;line-height:1.6}@media(max-width:360px){.history-grid{grid-template-columns:1fr}.history-grid .wide{grid-column:auto}.comparison{grid-template-columns:1fr}}
+/* Tema claro: champanhe e rosa-blanche */
+body[data-theme='light']{color:#51464a;background:radial-gradient(ellipse at 12% 4%,#f8e8dc 0%,transparent 42%),radial-gradient(ellipse at 94% 35%,#f3dce2 0%,transparent 40%),linear-gradient(145deg,#fbf6ef,#f5e9df 58%,#f7edf0)}
+body[data-theme='light'] .subtitle{color:#9b7d7e}
+body[data-theme='light'] .logo{color:#b97886;background:linear-gradient(145deg,rgba(216,164,171,.35),rgba(255,255,255,.45));border-color:#e6c5c9;box-shadow:0 0 25px rgba(191,133,145,.13)}
+body[data-theme='light'] .glass{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,249,245,.72));border-color:rgba(202,164,157,.42);box-shadow:0 12px 32px rgba(137,104,93,.09),inset 0 1px 0 rgba(255,255,255,.9)}
+body[data-theme='light'] .label{color:#927c78}
+body[data-theme='light'] .green{color:#a66c7b}
+body[data-theme='light'] .red{color:#bd777e}
+body[data-theme='light'] input{background:rgba(255,255,255,.78);color:#51464a;border-color:#e4cfca}
+body[data-theme='light'] input:focus{border-color:#c58e9a}
+body[data-theme='light'] button{color:#665258;border-color:#e6cfce}
+body[data-theme='light'] .correct{background:linear-gradient(135deg,#e8d4d1,#f7e9e5);border-color:#dfc0bf}
+body[data-theme='light'] .wrong{background:linear-gradient(135deg,#f0d9df,#faecee);border-color:#e8c5cd}
+body[data-theme='light'] .secondary{background:linear-gradient(135deg,#f4e6df,#f7e9ed);border-color:#e5ccca}
+body[data-theme='light'] .undo{background:linear-gradient(135deg,#eee1df,#f4e8ec);border-color:#dfc9cc}
+body[data-theme='light'] .progress{background:rgba(167,126,128,.17)}
+body[data-theme='light'] #progressBar{background:linear-gradient(90deg,#c18b91,#e4b9bd)}
+body[data-theme='light'] .last-action p,body[data-theme='light'] .note{color:#9a8280}
+body[data-theme='light'] .session-item{background:rgba(255,255,255,.58);border-color:#ead8d2}
+body[data-theme='light'] .session-date,body[data-theme='light'] .session-result,body[data-theme='light'] .chart-note,body[data-theme='light'] .empty-history{color:#987f7e}
+body[data-theme='light'] .session-percent{color:#ae7582}
+.theme-toggle{margin-top:12px;padding:9px 12px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:inherit;cursor:pointer}
+body[data-theme='light'] .theme-toggle{background:rgba(255,255,255,.7);border-color:#e4c9c8;color:#8d6871}
