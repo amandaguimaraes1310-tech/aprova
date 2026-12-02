@@ -46,3 +46,38 @@ body[data-theme='light'] .session-item{background:rgba(255,255,255,.68);border-c
 body[data-theme='light'] .session-date,body[data-theme='light'] .session-result,body[data-theme='light'] .chart-note,body[data-theme='light'] .empty-history{color:#987f7e}
 body[data-theme='light'] .session-percent{color:#b96f86}
 body[data-theme='light'] .theme-toggle{background:rgba(255,255,255,.78);border-color:#e8c1c8;color:#a45f78}
+
+
+/* Identidade visual Aprova: escuro em grafite/prata/vidro; claro em bege/rosa/vidro */
+body[data-theme='dark']{color:#edf0f2;background:radial-gradient(ellipse at 12% 4%,rgba(180,190,199,.13) 0%,transparent 42%),radial-gradient(ellipse at 94% 35%,rgba(225,232,238,.07) 0%,transparent 40%),linear-gradient(145deg,#101317,#20252b 58%,#15191e)}
+body[data-theme='dark'] .subtitle{color:#b8c0c8}
+body[data-theme='dark'] .logo{color:#e2e7eb;background:linear-gradient(145deg,rgba(220,228,235,.18),rgba(255,255,255,.045));border-color:rgba(210,220,230,.38);box-shadow:0 0 26px rgba(210,220,230,.1)}
+body[data-theme='dark'] .glass{background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(225,232,238,.045));border-color:rgba(220,228,235,.24);box-shadow:0 12px 32px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body[data-theme='dark'] .label,body[data-theme='dark'] .last-action p,body[data-theme='dark'] .note{color:#b7c0c8}
+body[data-theme='dark'] .green,body[data-theme='dark'] .red{color:#d6dde3}
+body[data-theme='dark'] input{background:rgba(255,255,255,.08);color:#f2f4f6;border-color:rgba(220,228,235,.25)}
+body[data-theme='dark'] input:focus{border-color:#c4cdd5}
+body[data-theme='dark'] button{color:#edf1f4;border-color:rgba(220,228,235,.3)}
+body[data-theme='dark'] .correct,body[data-theme='dark'] .wrong,body[data-theme='dark'] .secondary,body[data-theme='dark'] .undo{background:linear-gradient(135deg,rgba(218,226,233,.16),rgba(255,255,255,.055));border-color:rgba(220,228,235,.28)}
+body[data-theme='dark'] .progress{background:rgba(220,228,235,.15)}
+body[data-theme='dark'] #progressBar{background:linear-gradient(90deg,#9daab5,#e3e8ed)}
+body[data-theme='dark'] .session-item{background:rgba(255,255,255,.07);border-color:rgba(220,228,235,.2)}
+body[data-theme='dark'] .session-date,body[data-theme='dark'] .session-result,body[data-theme='dark'] .chart-note,body[data-theme='dark'] .empty-history{color:#b5bec6}
+body[data-theme='dark'] .session-percent{color:#e0e6eb}
+body[data-theme='dark'] .theme-toggle{background:rgba(255,255,255,.09);border-color:rgba(220,228,235,.3);color:#e5eaee}
+body[data-theme='light']{color:#5c484d;background:radial-gradient(ellipse at 12% 4%,#f3e5d2 0%,transparent 43%),radial-gradient(ellipse at 94% 35%,#f7dce5 0%,transparent 42%),linear-gradient(145deg,#fbf6ed,#f3e8d8 58%,#faeaf0)}
+body[data-theme='light'] .subtitle{color:#a57983}
+body[data-theme='light'] .logo{color:#c56f91;background:linear-gradient(145deg,rgba(244,182,200,.48),rgba(255,255,255,.62));border-color:#efc1d0;box-shadow:0 0 25px rgba(197,111,145,.15)}
+body[data-theme='light'] .glass{background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(255,255,255,.48));border-color:rgba(255,255,255,.78);box-shadow:0 12px 32px rgba(143,112,91,.1),inset 0 1px 0 rgba(255,255,255,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body[data-theme='light'] .label,body[data-theme='light'] .last-action p,body[data-theme='light'] .note{color:#967c72}
+body[data-theme='light'] .green,body[data-theme='light'] .red{color:#c56f91}
+body[data-theme='light'] input{background:rgba(255,255,255,.78);color:#5c484d;border-color:#e8d5c5}
+body[data-theme='light'] input:focus{border-color:#f0a9c0}
+body[data-theme='light'] button{color:#965c73;border-color:#edc4d0}
+body[data-theme='light'] .correct,body[data-theme='light'] .wrong,body[data-theme='light'] .secondary,body[data-theme='light'] .undo{background:linear-gradient(135deg,rgba(249,220,229,.78),rgba(255,255,255,.72));border-color:#edcbd3}
+body[data-theme='light'] .progress{background:rgba(197,111,145,.15)}
+body[data-theme='light'] #progressBar{background:linear-gradient(90deg,#e99ab4,#f4b6c8)}
+body[data-theme='light'] .session-item{background:rgba(255,255,255,.62);border-color:#ead9cb}
+body[data-theme='light'] .session-date,body[data-theme='light'] .session-result,body[data-theme='light'] .chart-note,body[data-theme='light'] .empty-history{color:#987e7d}
+body[data-theme='light'] .session-percent{color:#c56f91}
+body[data-theme='light'] .theme-toggle{background:rgba(255,255,255,.76);border-color:#efc1d0;color:#b56886}
